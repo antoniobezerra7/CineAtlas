@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineAtlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark">CA</div>
+        <div>
+          <h1>CineAtlas</h1>
+          <p>Filmes, dados e visualização em um só lugar</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#analises">Análises</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#catalogo">Catálogo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero panel">
+      <div class="hero__content">
+        <span class="eyebrow">Cinema em números</span>
+        <h2>Uma leitura visual dos filmes que deixam marca.</h2>
+        <p>
+          Distribuição por gênero, média de notas por ano e um mapa com os principais locais ligados a cada filme.
+          Tudo organizado de forma clara, leve e interativa.
+        </p>
+      </div>
+    </section>
+
+    <section class="controls panel">
+      <div class="control">
+        <label for="busca">Buscar filme</label>
+        <input id="busca" type="text" placeholder="Digite um título, gênero ou local">
+      </div>
+
+      <div class="control">
+        <label for="generoFiltro">Filtrar por gênero</label>
+        <select id="generoFiltro">
+          <option value="todos">Todos os gêneros</option>
+        </select>
+      </div>
+
+      <div class="control action">
+        <label>&nbsp;</label>
+        <button id="limparFiltros" type="button">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section id="analises" class="charts">
+      <article class="panel chart-card">
+        <div class="section-header">
+          <h3>Distribuição por gênero</h3>
+          <p>Quantidade de filmes em cada gênero presente no catálogo.</p>
+        </div>
+        <canvas id="graficoPizza"></canvas>
+      </article>
+
+      <article class="panel chart-card">
+        <div class="section-header">
+          <h3>Média de avaliação por ano</h3>
+          <p>Comparação da média das notas por ano de lançamento.</p>
+        </div>
+        <canvas id="graficoBarra"></canvas>
+      </article>
+    </section>
+
+    <section id="mapa" class="map-detail">
+      <article class="panel map-card">
+        <div class="section-header">
+          <h3>Mapa dos filmes</h3>
+          <p>Locais de origem ou filmagem dos títulos cadastrados.</p>
+        </div>
+        <div id="map" class="map-box"></div>
+        <p id="mapStatus" class="map-status"></p>
+      </article>
+
+      <article class="panel detail-card">
+        <div class="section-header">
+          <h3>Filme selecionado</h3>
+          <p>Clique em um card para ver as informações completas.</p>
+        </div>
+        <div id="detalheFilme" class="detail-box">
+          <p class="empty-state">Selecione um filme para continuar.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="catalogo" class="panel catalog">
+      <div class="section-header">
+        <h3>Catálogo visual</h3>
+        <p>Os cards abaixo refletem os dados carregados e atualizam os gráficos e o mapa.</p>
+      </div>
+      <div id="gridFilmes" class="grid-filmes"></div>
+      <p id="semResultado" class="empty-state hidden">Nenhum filme encontrado com os filtros atuais.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
